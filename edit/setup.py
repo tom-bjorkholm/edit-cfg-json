@@ -5,7 +5,7 @@ from setuptools import setup
 
 setup(
   name='edit-cfg-json',
-  version='1.1.1',
+  version='1.2.0',
   description='UI agnostic library for editing config-as-json.',
   author='Tom Björkholm',
   author_email='klausuler_linnet0q@icloud.com',
@@ -15,8 +15,8 @@ setup(
   package_data={'edit_cfg_json': ['py.typed']},
   install_requires=[
     'config-as-json >= 1.9',
-    'argcomplete >= 3.7.2',
+    'argcomplete >= 3.8.0',
     'versionreporter >= 0.5',
-    'packaging >= 26.3'
+    'packaging >= 26.4'
   ]
 )

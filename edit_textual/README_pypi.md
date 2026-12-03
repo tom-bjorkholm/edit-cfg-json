@@ -412,10 +412,10 @@ file included in the distribution.
 
 ## Test summary
 
-- Test result: 2792 passed, 6 deselected in 106s (0:01:46)
+- Test result: 2792 passed, 6 deselected in 107s (0:01:47)
 - No flake8 warnings.
 - No mypy errors found.
 - No pylint warnings.
 - No python layout warnings.
-- Built version(s): 1.1.1
+- Built version(s): 1.2.0
 - Build and test using Python 3.15.2
