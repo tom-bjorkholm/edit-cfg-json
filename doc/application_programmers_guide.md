@@ -1240,6 +1240,20 @@ button is found by its text and pressed with `invoke()`. Skip on
 `tkinter.TclError` for a machine with no display, and stub out `grab_set` and
 `grab_release` — a real grab in a test suite holds the machine it runs on.
 
+**A Tk too old for the operating system** — older than 9.0.5 on macOS 27 and
+later — is warned about whenever the editor opens, first on stderr and then in
+a pop-up, once per process. A pop-up in a test run blocks it, and some Tk
+tests hang on such a Tk, so `edit_cfg_json_tk.old_tk_pytest` gives a test
+suite both cures: a conftest.py that imports its `pytest_configure` and
+`pytest_runtest_setup` (or calls `register_old_tk` and `skip_on_old_tk` from
+hooks of its own) gives the warning on stderr only, before the first test,
+and skips every test marked `@pytest.mark.hangs_on_old_tk` on such a Tk. The
+conftest.py of
+[examples/test/test_example/](../examples/test/test_example/conftest.py) is
+the whole of it. The same check is `edit_cfg_json_tk.bad_tk_version_for_os`
+and `edit_cfg_json_tk.warn_if_bad_tk_version`, for an application of your own
+that wants to ask or warn before it opens anything.
+
 **Textual.** Replace `App.run`, or drive your own application with
 `app.run_test()` and a `Pilot`. The editor's own widgets carry identifiers, so
 a field is reached by query and a key by `pilot.press`.

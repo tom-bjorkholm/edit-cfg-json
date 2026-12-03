@@ -2191,10 +2191,14 @@ editor, and a refusal about the other would leave it with none.
 process built and destroyed would be the first of two in the process that goes
 on to open the editor, and a failed one leaves Tcl state behind that has
 crashed the next Tk in this repository's own tests (section 10.2). A child
-running `import tkinter; tkinter.Tk().destroy()` answers with its exit code and
-takes whatever it made with it. The answer is remembered for the run, because
-the display of a machine does not appear while one program runs and the child is
-the expensive part of asking. The Textual answer is `isatty` on both ends of the
+that builds a Tk, prints its patch level and destroys it again answers with its
+exit code and takes whatever it made with it (`tk_child.py`). The answer is
+remembered for the run, because the display of a machine does not appear while
+one program runs and the child is the expensive part of asking. The patch level
+it prints is what `old_tk.py` asks about a program that has no Tk of its own
+yet: a Tk older than 9.0.5 is likely to hang on macOS 27 and later, and is
+warned about rather than refused, by every way of opening the Tk editor, over a
+widget it already has. The Textual answer is `isatty` on both ends of the
 process, which costs nothing and is therefore not remembered: a process whose
 output was redirected half way through gets the answer that is true now.
 

@@ -180,6 +180,7 @@ Pure inspection. Nothing here knows that an editor exists.
 | Key combinations | `settings.py`, and the backend that binds them |
 | A command-line option, or the settings file lookup | `cli.py`, `cli_target.py`, `settings_file.py` |
 | Which editor a program opens, or a backend not being found | `ui_choice.py`, then `ui_backend.py` and `tk_ui.py` or `textual_ui.py` |
+| A warning that Tk is too old for the operating system | `old_tk.py`, then `tk_child.py`, in the Tk backend |
 | An exit code | `exit_code.py` |
 | Intended API usage, in context | [examples/src/example/](../examples/src/example/) |
 

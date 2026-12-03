@@ -54,6 +54,13 @@ never heard of it leaves the editor that one binding short.
 PROBE_TAG = 'edit_cfg_json_probe'
 """Bind tag that is used to ask Tk whether it accepts an event at all."""
 
+STUB_TK_LEVEL = '9.0.5'
+"""Tk patch level that the stub reports, new enough for every system.
+
+So no stubbed test is warned about a Tk too old for the operating system it
+runs on; that check is tested on its own.
+"""
+
 
 BORN_TAGS = ('widget', 'FakeWidget', 'all')
 """The bind tags a stub widget is born with.
@@ -344,6 +351,11 @@ class FakeWidget(FakeCanvas):  # pylint: disable=too-many-public-methods
     def config(self, **options: object) -> None:
         """Change options of this widget, as a real Tk widget does."""
         self.options.update(options)
+
+    def getvar(self, name: str) -> str:
+        """Answer the Tk patch level, the one Tcl variable asked for."""
+        assert name == 'tk_patchLevel'
+        return STUB_TK_LEVEL
 
     def cget(self, name: str) -> object:
         """Return one option of this widget, as a real Tk widget does."""

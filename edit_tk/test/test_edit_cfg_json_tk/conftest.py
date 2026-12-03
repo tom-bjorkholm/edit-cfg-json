@@ -8,7 +8,14 @@ from collections.abc import Iterator
 import tkinter
 import tkinter.font
 import pytest
+from edit_cfg_json_tk.old_tk_pytest import pytest_configure, \
+    pytest_runtest_setup
 from .stubs import FakeFlag, FakeFont, FakeImage, FakeVar, FakeWidget
+
+__all__ = ['pytest_configure', 'pytest_runtest_setup']
+"""The hooks of `old_tk_pytest`: tests marked hangs_on_old_tk are skipped on
+a Tk too old for the operating system, and no editor a test opens warns about
+such a Tk in a pop-up that would block the run."""
 
 STUBBED_WIDGETS = ('Frame', 'Label', 'Button', 'Checkbutton', 'Entry',
                    'Canvas', 'Scrollbar', 'Toplevel', 'Menubutton', 'Menu')

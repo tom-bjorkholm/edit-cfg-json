@@ -193,7 +193,7 @@ browsed through `reports/index.html`.
 
 ## Test summary
 
-- Test result: 2756 passed, 6 deselected in 107s (0:01:47)
+- Test result: 2792 passed, 6 deselected in 106s (0:01:46)
 - No flake8 warnings.
 - No mypy errors found.
 - No pylint warnings.

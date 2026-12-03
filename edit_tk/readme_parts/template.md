@@ -8,6 +8,8 @@
 
 {{include: main_entry_points.md}}
 
+{{include: old_tk.md}}
+
 {{include: installation.md}}
 
 {{include: documentation.md}}

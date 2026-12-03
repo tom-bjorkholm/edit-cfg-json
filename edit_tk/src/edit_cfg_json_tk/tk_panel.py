@@ -27,6 +27,7 @@ import sys
 import tkinter
 from config_as_json import Config, PathOrStr
 import edit_cfg_json as core
+from edit_cfg_json_tk.old_tk import warn_if_bad_tk_version
 from edit_cfg_json_tk.showing import when_shown
 from edit_cfg_json_tk.tk_editor import EditorWidgets
 
@@ -41,6 +42,10 @@ class TkEditorPanel:
 
     Only what the editor created is destroyed when it closes, so the window
     or the area the application named is left as it was.
+
+    A Tk too old for the operating system is reported to the user over the
+    widget the application named, once per process; see
+    `old_tk.warn_if_bad_tk_version`.
     """
 
     # Every keyword after the first says one independent thing about the
@@ -101,6 +106,7 @@ class TkEditorPanel:
         self._built = _built_widget(parent=parent, area=area,
                                     closer=self.close,
                                     title=self._model.config_type_name)
+        warn_if_bad_tk_version(parent if area is None else area)
         self._modal = False
         if modal:
             when_shown(self._built, self._take_grab)
@@ -265,6 +271,10 @@ class TkEditor:  # pylint: disable=too-few-public-methods
         of them. That is set here and not by the widgets for the same reason
         as the close button above.
 
+        A Tk too old for the operating system is reported to the user over
+        this window before the editor is built in it, once per process; see
+        `old_tk.warn_if_bad_tk_version`.
+
         This is for an application that has no Tk of its own yet, because a
         second `tkinter.Tk` is a second Tcl interpreter and nothing can be
         shared between the two. An application that already runs Tk gets the
@@ -275,6 +285,7 @@ class TkEditor:  # pylint: disable=too-few-public-methods
             model: Model to show and to edit.
         """
         window = tkinter.Tk()
+        warn_if_bad_tk_version(window)
         window.title(model.config_type_name)
         self._widgets = EditorWidgets(parent=window, model=model)
         window.protocol('WM_DELETE_WINDOW', self._widgets.close_editor)

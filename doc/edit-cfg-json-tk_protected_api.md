@@ -1,5 +1,18 @@
 # Table of Contents
 
+* [edit\_cfg\_json\_tk.old\_tk](#edit_cfg_json_tk.old_tk)
+  * [FIRST\_DARWIN\_OF\_MACOS\_27](#edit_cfg_json_tk.old_tk.FIRST_DARWIN_OF_MACOS_27)
+  * [MIN\_TK\_ON\_MACOS\_27](#edit_cfg_json_tk.old_tk.MIN_TK_ON_MACOS_27)
+  * [OLD\_TK\_TITLE](#edit_cfg_json_tk.old_tk.OLD_TK_TITLE)
+  * [\_REPORTED](#edit_cfg_json_tk.old_tk._REPORTED)
+  * [bad\_tk\_version\_for\_os](#edit_cfg_json_tk.old_tk.bad_tk_version_for_os)
+  * [warn\_if\_bad\_tk\_version](#edit_cfg_json_tk.old_tk.warn_if_bad_tk_version)
+  * [\_old\_tk\_level](#edit_cfg_json_tk.old_tk._old_tk_level)
+  * [\_is\_macos\_27\_or\_later](#edit_cfg_json_tk.old_tk._is_macos_27_or_later)
+  * [\_tk\_patch\_level](#edit_cfg_json_tk.old_tk._tk_patch_level)
+  * [\_numbers](#edit_cfg_json_tk.old_tk._numbers)
+  * [\_old\_tk\_message](#edit_cfg_json_tk.old_tk._old_tk_message)
+  * [\_report\_old\_tk](#edit_cfg_json_tk.old_tk._report_old_tk)
 * [edit\_cfg\_json\_tk.tk\_version](#edit_cfg_json_tk.tk_version)
   * [MAIN\_PACKAGE](#edit_cfg_json_tk.tk_version.MAIN_PACKAGE)
   * [TkVersionReporter](#edit_cfg_json_tk.tk_version.TkVersionReporter)
@@ -8,7 +21,6 @@
 * [edit\_cfg\_json\_tk.tk\_ui](#edit_cfg_json_tk.tk_ui)
   * [TK\_PRIORITY](#edit_cfg_json_tk.tk_ui.TK_PRIORITY)
   * [HOME\_SETTINGS](#edit_cfg_json_tk.tk_ui.HOME_SETTINGS)
-  * [PROBE](#edit_cfg_json_tk.tk_ui.PROBE)
   * [tk\_can\_run](#edit_cfg_json_tk.tk_ui.tk_can_run)
   * [TK\_UI](#edit_cfg_json_tk.tk_ui.TK_UI)
 * [edit\_cfg\_json\_tk.tk\_editor](#edit_cfg_json_tk.tk_editor)
@@ -140,6 +152,14 @@
   * [KEY\_NAMES](#edit_cfg_json_tk.key_names.KEY_NAMES)
   * [\_tk\_key](#edit_cfg_json_tk.key_names._tk_key)
   * [tk\_sequence](#edit_cfg_json_tk.key_names.tk_sequence)
+* [edit\_cfg\_json\_tk.old\_tk\_pytest](#edit_cfg_json_tk.old_tk_pytest)
+  * [OLD\_TK\_MARKER](#edit_cfg_json_tk.old_tk_pytest.OLD_TK_MARKER)
+  * [OLD\_TK\_REASON](#edit_cfg_json_tk.old_tk_pytest.OLD_TK_REASON)
+  * [register\_old\_tk](#edit_cfg_json_tk.old_tk_pytest.register_old_tk)
+  * [skip\_on\_old\_tk](#edit_cfg_json_tk.old_tk_pytest.skip_on_old_tk)
+  * [\_old\_tk](#edit_cfg_json_tk.old_tk_pytest._old_tk)
+  * [pytest\_configure](#edit_cfg_json_tk.old_tk_pytest.pytest_configure)
+  * [pytest\_runtest\_setup](#edit_cfg_json_tk.old_tk_pytest.pytest_runtest_setup)
 * [edit\_cfg\_json\_tk.tk\_types](#edit_cfg_json_tk.tk_types)
   * [type\_widths](#edit_cfg_json_tk.tk_types.type_widths)
   * [TypeWidget](#edit_cfg_json_tk.tk_types.TypeWidget)
@@ -182,6 +202,11 @@
   * [wrap\_to\_width](#edit_cfg_json_tk.tk_look.wrap_to_width)
   * [label\_text](#edit_cfg_json_tk.tk_look.label_text)
   * [place\_text](#edit_cfg_json_tk.tk_look.place_text)
+* [edit\_cfg\_json\_tk.tk\_child](#edit_cfg_json_tk.tk_child)
+  * [PROBE](#edit_cfg_json_tk.tk_child.PROBE)
+  * [POP\_UP](#edit_cfg_json_tk.tk_child.POP_UP)
+  * [child\_tk\_level](#edit_cfg_json_tk.tk_child.child_tk_level)
+  * [child\_pop\_up](#edit_cfg_json_tk.tk_child.child_pop_up)
 * [edit\_cfg\_json\_tk.tk\_elements](#edit_cfg_json_tk.tk_elements)
   * [ADD\_TEXT](#edit_cfg_json_tk.tk_elements.ADD_TEXT)
   * [REMOVE\_TEXT](#edit_cfg_json_tk.tk_elements.REMOVE_TEXT)
@@ -265,6 +290,172 @@
   * [tell\_replaced](#edit_cfg_json_tk.tk_ask.tell_replaced)
   * [asked\_key](#edit_cfg_json_tk.tk_ask.asked_key)
 
+<a id="edit_cfg_json_tk.old_tk"></a>
+
+# edit\_cfg\_json\_tk.old\_tk
+
+Detect a Tk too old for the operating system, and warn the user.
+
+macOS 27 changed a behaviour in a way that makes Tk older than 9.0.5 randomly
+hang in menus and in some button presses, and sometimes when it first shows a
+window after the computer has started. Tk comes with the Python installation,
+so the cure is to install a newer Python. It is the version of Tk that counts
+and not the one of Tcl, which differs: Tcl 9.0.4 often comes with Tk 9.0.5.
+
+`bad_tk_version_for_os` tells whether the Tk in use is too old for the
+operating system, and `warn_if_bad_tk_version` tells the user so, once per
+process. Every way of opening this editor calls the latter with a widget it
+already has, and any other program using Tkinter can call either.
+
+<a id="edit_cfg_json_tk.old_tk.FIRST_DARWIN_OF_MACOS_27"></a>
+
+#### FIRST\_DARWIN\_OF\_MACOS\_27
+
+Darwin kernel release of macOS 27, the first system needing a newer Tk.
+
+<a id="edit_cfg_json_tk.old_tk.MIN_TK_ON_MACOS_27"></a>
+
+#### MIN\_TK\_ON\_MACOS\_27
+
+Oldest Tk patch level that works reliably on macOS 27 and later.
+
+<a id="edit_cfg_json_tk.old_tk.OLD_TK_TITLE"></a>
+
+#### OLD\_TK\_TITLE
+
+Title of the pop-up that warns about a Tk too old for the system.
+
+<a id="edit_cfg_json_tk.old_tk._REPORTED"></a>
+
+#### \_REPORTED
+
+Set once the user has been warned, since once per process is enough.
+
+<a id="edit_cfg_json_tk.old_tk.bad_tk_version_for_os"></a>
+
+#### bad\_tk\_version\_for\_os
+
+```python
+def bad_tk_version_for_os(widget: Optional[tkinter.Misc] = None) -> bool
+```
+
+Return whether the Tk in use is too old for the operating system.
+
+Only macOS 27 and later needs a minimum Tk version, 9.0.5. On any other
+system this returns False without loading Tk.
+
+The exact Tk version is only known once Tk is loaded, so give any widget
+when the program already has one. Without a widget a child process builds
+a Tk to read the version, so that no Tk is built and destroyed in this
+process; the answer of the child is remembered. When no display can be
+opened, Tk shows no window that could hang, and False is returned.
+
+**Arguments**:
+
+- `widget` - Any widget of the Tk to check, or None.
+  
+
+**Returns**:
+
+  Whether the Tk in use is too old for the operating system.
+
+<a id="edit_cfg_json_tk.old_tk.warn_if_bad_tk_version"></a>
+
+#### warn\_if\_bad\_tk\_version
+
+```python
+def warn_if_bad_tk_version(widget: Optional[tkinter.Misc] = None,
+                           *,
+                           pop_up: bool = True) -> bool
+```
+
+Warn the user, once per process, when Tk is too old for the system.
+
+The warning goes to stderr first, since a Tk that may hang cannot be
+trusted to show it, and then, when pop_up is True, to a warning pop-up
+over widget. Without a widget the pop-up is shown by a child process, for
+the same reason as in `bad_tk_version_for_os`. Later calls only return the
+answer. A test suite passes pop_up=False so the warning cannot block it.
+
+**Arguments**:
+
+- `widget` - Any widget of the Tk to check, also the parent of the pop-up,
+  or None; see `bad_tk_version_for_os`.
+- `pop_up` - Whether to show the warning in a pop-up after stderr.
+  
+
+**Returns**:
+
+  Whether the Tk in use is too old for the operating system.
+
+<a id="edit_cfg_json_tk.old_tk._old_tk_level"></a>
+
+#### \_old\_tk\_level
+
+```python
+def _old_tk_level(widget: Optional[tkinter.Misc]) -> Optional[str]
+```
+
+Return the Tk patch level if too old for the system, else None.
+
+<a id="edit_cfg_json_tk.old_tk._is_macos_27_or_later"></a>
+
+#### \_is\_macos\_27\_or\_later
+
+```python
+def _is_macos_27_or_later() -> bool
+```
+
+Return whether this is macOS 27 or later.
+
+The Darwin kernel version is used rather than `platform.mac_ver()`, since
+macOS tells a program built with an older SDK an older compatibility
+version of itself, but never fakes the kernel version.
+
+<a id="edit_cfg_json_tk.old_tk._tk_patch_level"></a>
+
+#### \_tk\_patch\_level
+
+```python
+def _tk_patch_level(widget: Optional[tkinter.Misc]) -> Optional[str]
+```
+
+Return the Tk patch level of widget, or None for no display.
+
+<a id="edit_cfg_json_tk.old_tk._numbers"></a>
+
+#### \_numbers
+
+```python
+def _numbers(version: str) -> tuple[int, ...]
+```
+
+Return the numbers of a version, so that '9.0b3' gives (9, 0, 3).
+
+A beta release of 9.0 thus compares as older than 9.0.5, as it is, and a
+version with no numbers at all as older than any other.
+
+<a id="edit_cfg_json_tk.old_tk._old_tk_message"></a>
+
+#### \_old\_tk\_message
+
+```python
+def _old_tk_message(level: str) -> str
+```
+
+Return the warning to the user about Tk of that patch level.
+
+<a id="edit_cfg_json_tk.old_tk._report_old_tk"></a>
+
+#### \_report\_old\_tk
+
+```python
+def _report_old_tk(message: str, widget: Optional[tkinter.Misc],
+                   pop_up: bool) -> None
+```
+
+Write message to stderr, and then show it in a pop-up if asked.
+
 <a id="edit_cfg_json_tk.tk_version"></a>
 
 # edit\_cfg\_json\_tk.tk\_version
@@ -345,10 +536,8 @@ it away.
 writing down. A Tk that this process built and destroyed would be the first of
 two in the process that goes on to open the editor, and a failed one leaves
 Tcl state behind that has crashed the next Tk in this repository's own tests.
-A child process cannot do that: it answers with its exit code and takes
-everything it made with it. The answer is remembered, because the display of a
-machine does not appear while one program runs and the child is the expensive
-part of asking.
+`edit_cfg_json_tk.tk_child` asks a child process instead, which takes
+everything it made with it, and remembers the answer.
 
 <a id="edit_cfg_json_tk.tk_ui.TK_PRIORITY"></a>
 
@@ -373,31 +562,20 @@ this one and a user who wants one answer writes only the shared file. It
 belongs to the user interface and not to the program, so a session in this
 editor reads it whichever program opened that session.
 
-<a id="edit_cfg_json_tk.tk_ui.PROBE"></a>
-
-#### PROBE
-
-What the child process runs to find out whether there is a display.
-
-Building the Tk is what asks the question, because that is what connects to
-the display and what raises where there is none. Nothing is drawn: a window is
-mapped when the event loop runs or the window is updated, and this does
-neither.
-
 <a id="edit_cfg_json_tk.tk_ui.tk_can_run"></a>
 
 #### tk\_can\_run
 
 ```python
-@cache
 def tk_can_run() -> bool
 ```
 
 Return whether a Tk window can be opened on this machine.
 
-The answer is worked out once and remembered afterwards. Asking is
-starting a Python, so a program that asks every installed user interface
-what it can do would otherwise pay for it more than once.
+The answer is worked out once, by `tk_child.child_tk_level`, and
+remembered afterwards. Asking is starting a Python, so a program that asks
+every installed user interface what it can do would otherwise pay for it
+more than once.
 
 **Returns**:
 
@@ -2287,6 +2465,101 @@ Return one key combination as the event sequence that Tk binds by.
 - `error` - the action it belongs to keeps its button and loses only
   this way of reaching it.
 
+<a id="edit_cfg_json_tk.old_tk_pytest"></a>
+
+# edit\_cfg\_json\_tk.old\_tk\_pytest
+
+Pytest support for skipping tests that hang on a too old Tk.
+
+A test known to hang on a Tk too old for the operating system (see
+`edit_cfg_json_tk.old_tk`) is marked ``@pytest.mark.hangs_on_old_tk``, and is
+then skipped there. A conftest.py gets this support by calling
+`register_old_tk` from its `pytest_configure` and `skip_on_old_tk` from its
+`pytest_runtest_setup`. A conftest.py that has neither hook of its own imports
+the two hooks of this module instead, and lists them in its `__all__`.
+
+This module imports pytest, so only a test suite imports it, and it is not
+among the public names re-exported by `edit_cfg_json_tk`.
+
+<a id="edit_cfg_json_tk.old_tk_pytest.OLD_TK_MARKER"></a>
+
+#### OLD\_TK\_MARKER
+
+Name of the marker of a test known to hang on a too old Tk.
+
+<a id="edit_cfg_json_tk.old_tk_pytest.OLD_TK_REASON"></a>
+
+#### OLD\_TK\_REASON
+
+Why a test with that marker was skipped.
+
+<a id="edit_cfg_json_tk.old_tk_pytest.register_old_tk"></a>
+
+#### register\_old\_tk
+
+```python
+def register_old_tk(config: pytest.Config) -> None
+```
+
+Register the hangs_on_old_tk marker; call from pytest_configure.
+
+**Arguments**:
+
+- `config` - The pytest configuration the marker is registered in.
+
+<a id="edit_cfg_json_tk.old_tk_pytest.skip_on_old_tk"></a>
+
+#### skip\_on\_old\_tk
+
+```python
+def skip_on_old_tk(item: pytest.Item) -> None
+```
+
+Skip a test marked hangs_on_old_tk when Tk is too old for the OS.
+
+Call it from pytest_runtest_setup. Its first call also gives the
+once-per-process warning about a too old Tk, on stderr only, so no editor
+opened by a later test blocks the run with a pop-up. That is why the
+version is checked before the marker, for every test.
+
+**Arguments**:
+
+- `item` - The test about to be set up.
+
+<a id="edit_cfg_json_tk.old_tk_pytest._old_tk"></a>
+
+#### \_old\_tk
+
+```python
+@cache
+def _old_tk() -> bool
+```
+
+Return whether Tk is too old for the OS, warning on stderr once.
+
+The answer is kept, so that a test which fakes the version or resets the
+warning does not change what later tests are skipped for.
+
+<a id="edit_cfg_json_tk.old_tk_pytest.pytest_configure"></a>
+
+#### pytest\_configure
+
+```python
+def pytest_configure(config: pytest.Config) -> None
+```
+
+Register the hangs_on_old_tk marker, for a conftest to import.
+
+<a id="edit_cfg_json_tk.old_tk_pytest.pytest_runtest_setup"></a>
+
+#### pytest\_runtest\_setup
+
+```python
+def pytest_runtest_setup(item: pytest.Item) -> None
+```
+
+Skip a marked test on a too old Tk, for a conftest to import.
+
 <a id="edit_cfg_json_tk.tk_types"></a>
 
 # edit\_cfg\_json\_tk.tk\_types
@@ -3025,6 +3298,78 @@ blank line under every member would have hidden nothing.
   that this member can never have.
 - `text` - Text to show, empty when there is nothing to show.
 
+<a id="edit_cfg_json_tk.tk_child"></a>
+
+# edit\_cfg\_json\_tk.tk\_child
+
+What a Tk in a child process tells or shows, so that none is built here.
+
+**A Tk built and destroyed in this process is never harmless.** A failed one
+leaves Tcl state behind that has crashed the next Tk in this repository's own
+tests, and Tk on macOS gives the first interpreter of a process to AppKit and
+remembers it after it is destroyed. A program that goes on to open the editor
+would have that throwaway Tk as its first. A child process answers and takes
+everything it made with it.
+
+`child_tk_level` is the one question: whether a Tk can be built here at all,
+and if so which patch level it is. It is remembered, because the display of a
+machine does not appear while one program runs and the child is the expensive
+part of asking. `child_pop_up` shows a warning for a program that has no Tk of
+its own yet.
+
+<a id="edit_cfg_json_tk.tk_child.PROBE"></a>
+
+#### PROBE
+
+What the child process runs to find the display and the Tk patch level.
+
+Building the Tk is what asks the question, because that is what connects to
+the display and what raises where there is none. Nothing is drawn: a window is
+mapped when the event loop runs or the window is updated, and this does
+neither. The exact patch level is only known once Tk is loaded, which is why
+it is read here rather than from `tkinter.TkVersion`.
+
+<a id="edit_cfg_json_tk.tk_child.POP_UP"></a>
+
+#### POP\_UP
+
+What the child process runs to show a warning, given title and message.
+
+<a id="edit_cfg_json_tk.tk_child.child_tk_level"></a>
+
+#### child\_tk\_level
+
+```python
+@cache
+def child_tk_level() -> Optional[str]
+```
+
+Return the Tk patch level a child process reads, or None.
+
+**Returns**:
+
+  The patch level, such as '9.0.5', or None when the child could not
+  build a Tk, which is what a machine with no display answers, or could
+  not be started at all.
+
+<a id="edit_cfg_json_tk.tk_child.child_pop_up"></a>
+
+#### child\_pop\_up
+
+```python
+def child_pop_up(title: str, message: str) -> None
+```
+
+Show a warning pop-up in a child process, and wait until it is closed.
+
+A child that cannot be started shows nothing, which is why a warning is
+always written to stderr before it is shown here.
+
+**Arguments**:
+
+- `title` - Title of the pop-up.
+- `message` - What the pop-up says.
+
 <a id="edit_cfg_json_tk.tk_elements"></a>
 
 # edit\_cfg\_json\_tk.tk\_elements
@@ -3556,6 +3901,10 @@ session has ended, and `saved_config` says what came of it.
 Only what the editor created is destroyed when it closes, so the window
 or the area the application named is left as it was.
 
+A Tk too old for the operating system is reported to the user over the
+widget the application named, once per process; see
+`old_tk.warn_if_bad_tk_version`.
+
 <a id="edit_cfg_json_tk.tk_panel.TkEditorPanel.__init__"></a>
 
 #### \_\_init\_\_
@@ -3809,6 +4158,10 @@ the screen are laid out on one line each, so a narrower window would
 take the last of them off the edge, and the Close button is the last
 of them. That is set here and not by the widgets for the same reason
 as the close button above.
+
+A Tk too old for the operating system is reported to the user over
+this window before the editor is built in it, once per process; see
+`old_tk.warn_if_bad_tk_version`.
 
 This is for an application that has no Tk of its own yet, because a
 second `tkinter.Tk` is a second Tcl interpreter and nothing can be

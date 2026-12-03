@@ -18,19 +18,15 @@ it away.
 writing down. A Tk that this process built and destroyed would be the first of
 two in the process that goes on to open the editor, and a failed one leaves
 Tcl state behind that has crashed the next Tk in this repository's own tests.
-A child process cannot do that: it answers with its exit code and takes
-everything it made with it. The answer is remembered, because the display of a
-machine does not appear while one program runs and the child is the expensive
-part of asking.
+`edit_cfg_json_tk.tk_child` asks a child process instead, which takes
+everything it made with it, and remembers the answer.
 """
 
 # Copyright (c) 2026 Tom Björkholm
 # MIT License
 
-from functools import cache
-import subprocess
-import sys
 from edit_cfg_json import UiBackend
+from edit_cfg_json_tk.tk_child import child_tk_level
 from edit_cfg_json_tk.tk_panel import TkEditor
 
 TK_PRIORITY = 10
@@ -52,33 +48,19 @@ belongs to the user interface and not to the program, so a session in this
 editor reads it whichever program opened that session.
 """
 
-PROBE = 'import tkinter; tkinter.Tk().destroy()'
-"""What the child process runs to find out whether there is a display.
 
-Building the Tk is what asks the question, because that is what connects to
-the display and what raises where there is none. Nothing is drawn: a window is
-mapped when the event loop runs or the window is updated, and this does
-neither.
-"""
-
-
-@cache
 def tk_can_run() -> bool:
     """Return whether a Tk window can be opened on this machine.
 
-    The answer is worked out once and remembered afterwards. Asking is
-    starting a Python, so a program that asks every installed user interface
-    what it can do would otherwise pay for it more than once.
+    The answer is worked out once, by `tk_child.child_tk_level`, and
+    remembered afterwards. Asking is starting a Python, so a program that asks
+    every installed user interface what it can do would otherwise pay for it
+    more than once.
 
     Returns:
         Whether the child process built a Tk and destroyed it again.
     """
-    try:
-        done = subprocess.run([sys.executable, '-c', PROBE], check=False,
-                              capture_output=True)
-    except OSError:
-        return False
-    return done.returncode == 0
+    return child_tk_level() is not None
 
 
 TK_UI = UiBackend(ui_name='tk', priority=TK_PRIORITY, backend=TkEditor,

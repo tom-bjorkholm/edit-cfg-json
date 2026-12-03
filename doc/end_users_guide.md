@@ -632,6 +632,26 @@ it are not valid. The last four have to be corrected in a text editor before
 the editor will open the file, because there is no valid configuration for it
 to show you.
 
+## 1.15 A warning that Tk is too old
+
+The window is drawn by Tk, which comes with the Python installation. Tk older
+than 9.0.5 is likely to hang on macOS 27 and later: a menu, a button or the
+first window after the computer started may stop answering. Where that is the
+case the editor says so before it opens, first in the terminal it was started
+from and then in a dialog titled *Tk version too old*:
+
+```
+    This program uses Tk 9.0.4, which is likely to hang on this version of
+    macOS. Tk 9.0.5 or newer is needed. Tk comes with Python, so install a
+    newer Python, for example from python.org, to get a newer Tk.
+                                                                  [ OK ]
+```
+
+The editor opens after **OK**, and may well work, but the cure is a newer
+Python. The version of Tcl that Python reports can be older than the version
+of Tk, so it is the Tk version in the message that counts. On other systems
+the editor never says this.
+
 ---
 
 # Part 2 — The editor in the terminal
